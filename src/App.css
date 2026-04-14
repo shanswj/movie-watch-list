@@ -1,0 +1,238 @@
+:root {
+  --bg-page:        #ffffff;
+  --bg-card:        #ffffff;
+  --bg-form:        #f9f9f9;
+  --bg-input:       #ffffff;
+  --border-color:   #e0e0e0;
+  --border-input:   #ccc;
+  --text-primary:   #111111;
+  --text-secondary: #888888;
+  --text-muted:     #555555;
+  --btn-primary-bg: #222222;
+  --btn-primary-fg: #ffffff;
+  scrollbar-width: none;
+}
+
+.dark {
+  --bg-page:        #1a1a1a;
+  --bg-card:        #2a2a2a;
+  --bg-form:        #242424;
+  --bg-input:       #333333;
+  --border-color:   #3a3a3a;
+  --border-input:   #555555;
+  --text-primary:   #f0f0f0;
+  --text-secondary: #aaaaaa;
+  --text-muted:     #bbbbbb;
+  --btn-primary-bg: #f0f0f0;
+  --btn-primary-fg: #111111;
+}
+
+/* body handles the FULL page background — both sides AND the centre */
+body {
+  background: #ffffff;
+  transition: background 0.2s;
+  margin: 0;
+}
+
+/* body.dark fires when useEffect adds .dark to <body> */
+body.dark {
+  background: #1a1a1a;
+}
+
+/* .app is now transparent — body colour shows through on the sides */
+/* No more visible box because body and app are the same colour */
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: transparent;
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: color 0.2s;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  color: var(--text-primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.btn-theme {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-input);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  margin-top: 1.5rem;
+}
+
+.btn-theme:hover {
+  background: var(--border-color);
+}
+
+.form-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: var(--bg-form);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-card input,
+.form-card select {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid var(--border-input);
+  border-radius: 8px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.form-card input:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #888;
+}
+
+.btn-primary {
+  font-size: 14px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--bg-form);
+  color: var(--btn-primary-bg);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:0.2s;
+}
+
+.filter-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary-bg);
+}
+
+.movie-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.movie-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.movie-info { flex: 1; text-align: left; }
+
+.movie-title {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.movie-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.btn-status {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-status.watched   { background: #EAF3DE; color: #27500A; transition: 0.2s; }
+.btn-status.notwatched { background: #FCEBEB; color: #791F1F; transition: 0.2s}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.btn-delete       { color: #c62828; border-color: #f5c6c6; }
+.btn-delete:hover { background: var(--bg-card);border-color: var(--bg-card); color: var(--text-primary); transition: 0.3s; }
+
+.star-picker {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  font-size: 22px;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: color 0.1s;
+  line-height: 1;
+  user-select: none;
+  transition: 0.3s;
+}
+
+.star.filled { color: #f59e0b; }
+
+.star-display {
+  display: flex;
+  gap: 1px;
+  margin-top: 3px;
+}
+
+.star-sm {
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1;
+}
+
+.star-sm.filled { color: #f59e0b; }
